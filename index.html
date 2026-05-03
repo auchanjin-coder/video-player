@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Mux Video Player + VAST</title>
+
+<link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+<!-- VAST 插件 -->
+<script src="https://unpkg.com/videojs-contrib-ads/dist/videojs.ads.min.js"></script>
+<script src="https://unpkg.com/videojs-vast-vpaid/dist/videojs.vast.vpaid.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+</style>
+</head>
+
+<body>
+
+<video
+  id="player"
+  class="video-js vjs-big-play-centered"
+  controls
+  autoplay
+  width="900"
+  height="500"
+>
+  <source src="https://stream.mux.com/BqxU01yqT5qWO5XAJcyLN9CqckR7wBcyeP0161501zC68I.m3u8" type="application/x-mpegURL">
+</video>
+
+<script>
+var player = videojs('player');
+
+player.ready(function () {
+
+  player.vastClient({
+    adTagUrl: "https://vast.yomeno.xyz/vast?spot_id=1489858",
+    playAdAlways: true,
+  
+  });
+
+});
+</script>
+
+</body>
+</html>
